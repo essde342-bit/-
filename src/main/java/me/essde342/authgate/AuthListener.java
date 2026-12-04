@@ -23,6 +23,7 @@ import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.event.player.PlayerRespawnEvent;
 import org.bukkit.event.player.PlayerSwapHandItemsEvent;
 import org.bukkit.event.player.PlayerTeleportEvent;
+import org.bukkit.event.player.PlayerToggleFlightEvent;
 
 import java.util.UUID;
 
@@ -96,10 +97,20 @@ final class AuthListener implements Listener {
         if (event.getFrom().getX() != event.getTo().getX()
                 || event.getFrom().getY() != event.getTo().getY()
                 || event.getFrom().getZ() != event.getTo().getZ()) {
+            // Clear residual client/server momentum so the player cannot slide
+            // while their position is locked for authentication.
+            event.getPlayer().setVelocity(new org.bukkit.util.Vector(0, 0, 0));
             org.bukkit.Location fixed = event.getFrom().clone();
             fixed.setYaw(event.getTo().getYaw());
             fixed.setPitch(event.getTo().getPitch());
             event.setTo(fixed);
+        }
+    }
+
+    @EventHandler(priority = EventPriority.HIGHEST)
+    public void onToggleFlight(PlayerToggleFlightEvent event) {
+        if (plugin.isAwaitingAuthentication(event.getPlayer().getUniqueId())) {
+            event.setCancelled(true);
         }
     }
 
