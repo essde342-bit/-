@@ -101,11 +101,16 @@ public final class AuthGatePlugin extends JavaPlugin {
         AuthSession session = new AuthSession(
                 originalLocation,
                 player.getAllowFlight(),
-                player.isFlying()
+                player.isFlying(),
+                player.hasGravity(),
+                player.isInvulnerable()
         );
         sessions.put(playerId, session);
 
         player.setFallDistance(0.0F);
+        player.setVelocity(new org.bukkit.util.Vector(0, 0, 0));
+        player.setGravity(false);
+        player.setInvulnerable(true);
         player.setAllowFlight(true);
         player.setFlying(true);
         player.teleport(getAuthSpawn(), PlayerTeleportEvent.TeleportCause.PLUGIN);
@@ -352,6 +357,9 @@ public final class AuthGatePlugin extends JavaPlugin {
         }
 
         player.setFallDistance(0.0F);
+        player.setVelocity(new org.bukkit.util.Vector(0, 0, 0));
+        player.setGravity(session.hadGravity());
+        player.setInvulnerable(session.wasInvulnerable());
         player.setAllowFlight(true);
         player.setFlying(false);
         player.setAllowFlight(session.wasAllowFlight());
