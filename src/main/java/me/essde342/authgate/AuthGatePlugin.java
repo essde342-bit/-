@@ -101,7 +101,6 @@ public final class AuthGatePlugin extends JavaPlugin {
         AuthSession session = new AuthSession(
                 originalLocation,
                 player.getAllowFlight(),
-                player.isFlying(),
                 player.hasGravity(),
                 player.isInvulnerable()
         );
@@ -362,12 +361,13 @@ public final class AuthGatePlugin extends JavaPlugin {
         player.setVelocity(new org.bukkit.util.Vector(0, 0, 0));
         player.setGravity(session.hadGravity());
         player.setInvulnerable(session.wasInvulnerable());
-        player.setAllowFlight(true);
+
+        // Never restore creative flight automatically: doing so can leave a player
+        // hovering after login. Keep flight permission in creative/spectator modes.
+        boolean canFlyByGameMode = player.getGameMode() == org.bukkit.GameMode.CREATIVE
+                || player.getGameMode() == org.bukkit.GameMode.SPECTATOR;
         player.setFlying(false);
-        player.setAllowFlight(session.wasAllowFlight());
-        if (session.wasAllowFlight()) {
-            player.setFlying(session.wasFlying());
-        }
+        player.setAllowFlight(session.wasAllowFlight() || canFlyByGameMode);
     }
 
     public void handleQuit(UUID playerId) {
