@@ -1,0 +1,18 @@
+# AuthGate settings
+# Password input is accepted only from ASCII letters (A-Z, a-z) and digits (0-9).
+
+auth-world-name: "auth_void"
+
+# Maximum number of incorrect login passwords per connection.
+login-max-attempts: 5
+
+# Time allowed to register after the registration prompt appears.
+registration-timeout-seconds: 60
+
+# Password length limits for new registrations.
+min-password-length: 4
+max-password-length: 32
+
+# PBKDF2-HMAC-SHA256 work factor used for newly registered accounts.
+# The value is stored per account, so changing it does not break existing logins.
+pbkdf2-iterations: 210000

@@ -1,0 +1,6 @@
+name: AuthGate
+version: 1.0.0
+main: me.essde342.authgate.AuthGatePlugin
+api-version: '1.21'
+author: essde342-bit
+description: Chat-based registration and login for Paper 1.21.4
