@@ -111,8 +111,10 @@ public final class AuthGatePlugin extends JavaPlugin {
         player.setVelocity(new org.bukkit.util.Vector(0, 0, 0));
         player.setGravity(false);
         player.setInvulnerable(true);
+        // Allow hovering so Paper does not trigger its "Flying is not enabled" check,
+        // but do not switch the player into the flying state.
         player.setAllowFlight(true);
-        player.setFlying(true);
+        player.setFlying(false);
         player.teleport(getAuthSpawn(), PlayerTeleportEvent.TeleportCause.PLUGIN);
         player.sendMessage("Проверяем аккаунт...");
 
