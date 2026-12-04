@@ -14,6 +14,7 @@ final class AuthSession {
 
     private final Location returnLocation;
     private final boolean wasAllowFlight;
+    private final boolean wasFlying;
     private final boolean hadGravity;
     private final boolean wasInvulnerable;
 
@@ -25,11 +26,13 @@ final class AuthSession {
     AuthSession(
             Location returnLocation,
             boolean wasAllowFlight,
+            boolean wasFlying,
             boolean hadGravity,
             boolean wasInvulnerable
     ) {
         this.returnLocation = returnLocation;
         this.wasAllowFlight = wasAllowFlight;
+        this.wasFlying = wasFlying;
         this.hadGravity = hadGravity;
         this.wasInvulnerable = wasInvulnerable;
     }
@@ -40,6 +43,10 @@ final class AuthSession {
 
     boolean wasAllowFlight() {
         return wasAllowFlight;
+    }
+
+    boolean wasFlying() {
+        return wasFlying;
     }
 
     boolean hadGravity() {
