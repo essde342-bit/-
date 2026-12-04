@@ -15,16 +15,26 @@ final class AuthSession {
     private final Location returnLocation;
     private final boolean wasAllowFlight;
     private final boolean wasFlying;
+    private final boolean hadGravity;
+    private final boolean wasInvulnerable;
 
     private State state = State.CHECKING;
     private Account account;
     private int failedLoginAttempts;
     private BukkitTask registrationTimeout;
 
-    AuthSession(Location returnLocation, boolean wasAllowFlight, boolean wasFlying) {
+    AuthSession(
+            Location returnLocation,
+            boolean wasAllowFlight,
+            boolean wasFlying,
+            boolean hadGravity,
+            boolean wasInvulnerable
+    ) {
         this.returnLocation = returnLocation;
         this.wasAllowFlight = wasAllowFlight;
         this.wasFlying = wasFlying;
+        this.hadGravity = hadGravity;
+        this.wasInvulnerable = wasInvulnerable;
     }
 
     Location getReturnLocation() {
@@ -37,6 +47,14 @@ final class AuthSession {
 
     boolean wasFlying() {
         return wasFlying;
+    }
+
+    boolean hadGravity() {
+        return hadGravity;
+    }
+
+    boolean wasInvulnerable() {
+        return wasInvulnerable;
     }
 
     State getState() {
