@@ -54,7 +54,7 @@ final class PasswordHasher {
             return factory.generateSecret(spec).getEncoded();
         } finally {
             spec.clearPassword();
-            java.util.Arrays.fill(passwordChars, '\u0000');
+            java.util.Arrays.fill(passwordChars, Character.MIN_VALUE);
         }
     }
 
