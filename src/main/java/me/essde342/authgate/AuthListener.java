@@ -75,8 +75,31 @@ final class AuthListener implements Listener {
             return;
         }
 
-        if (event.getTo() != null && event.getTo().getWorld() != plugin.getAuthWorld()) {
-            event.setTo(event.getFrom());
+        if (event.getTo() == null) {
+            return;
+        }
+
+        // Allow the initial teleport into the authentication world.
+        if (event.getFrom().getWorld() != plugin.getAuthWorld()) {
+            if (event.getTo().getWorld() != plugin.getAuthWorld()) {
+                event.setCancelled(true);
+            }
+            return;
+        }
+
+        // Keep the player at the exact same position. Looking around is still allowed.
+        if (event.getTo().getWorld() != plugin.getAuthWorld()) {
+            event.setCancelled(true);
+            return;
+        }
+
+        if (event.getFrom().getX() != event.getTo().getX()
+                || event.getFrom().getY() != event.getTo().getY()
+                || event.getFrom().getZ() != event.getTo().getZ()) {
+            org.bukkit.Location fixed = event.getFrom().clone();
+            fixed.setYaw(event.getTo().getYaw());
+            fixed.setPitch(event.getTo().getPitch());
+            event.setTo(fixed);
         }
     }
 
